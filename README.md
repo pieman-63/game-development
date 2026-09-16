@@ -1,178 +1,211 @@
-Game Development
+🎮 Game Development
 
-A personal journey into game development through learning, experimentation, and building actual projects.
+Welcome to my game development learning journey!
 
-This repository documents my transition from learning programming concepts to applying them in practical game-development projects. The goal is not only to learn how games are made, but to gradually develop the ability to design, build, test, and improve my own projects.
+This repository contains the games and programming projects I build while learning game development and improving my programming skills. Most of the projects here are written in Python, with C++ planned for future projects.
 
----
-
-Current Focus
-
-My current focus is on Python, with C++ planned as a future language to learn and explore.
-
-At this stage, I consider myself a beginner/intermediate learner stepping into actual projects. This repository therefore contains both experiments and progressively more structured projects as my skills develop.
+I'm using this repository to track my progress, experiment with ideas, and learn by actually building things.
 
 ---
 
-Projects
+📚 About This Repository
 
-1. Simple RPG Game
+I'm currently learning programming step by step, starting with Python and gradually moving toward more advanced concepts and eventually C++.
 
-A terminal-based RPG combat game written in Python.
+The projects in this repository aren't intended to be perfect. Some are simple, some are experiments, and some are older projects that show where I started.
 
-This project was my first major game-development project and serves as a practical introduction to designing a structured game using object-oriented programming.
+That's part of the point of this repository:
 
-Concepts explored
+«Build → Learn → Improve → Build again.»
 
+Over time, I hope to look back at these projects and see how much my programming has improved.
+
+---
+
+🕹️ Projects
+
+🎯 Guessing Game
+
+A simple terminal-based number guessing game written in Python.
+
+The game:
+
+- Asks the player for their name
+- Has 3 rounds
+- Generates a random number between 1 and 100
+- Tracks the number of attempts
+- Gives feedback depending on how far the guess is from the answer
+- Calculates total and average attempts
+- Saves scores using a CSV file
+
+Main concepts:
+
+- Variables
+- Input/output
+- "if" statements
+- Loops
+- Functions
+- "random"
+- CSV files
+
+---
+
+⚔️ Basic Game
+
+A terminal-based RPG-style combat game written in Python.
+
+The project is structured using multiple classes rather than putting everything into one large block of code.
+
+Some of the main classes include:
+
+- "Character"
+- "Player"
+- "Enemy"
+- "EnemyFactory"
+- "Combat"
+- "Game"
+
+This project is part of my progression from writing simple programs toward understanding object-oriented programming and larger program structure.
+
+Main concepts:
+
+- Classes and objects
+- Inheritance
+- Methods
 - Object-oriented programming
-- Character and enemy systems
-- Combat mechanics
-- Randomized enemy generation
-- Player progression
-- Experience and leveling
-- Stat management
-- Input handling
-- Game-state management
-- Procedural elements
-
-Game Concept
-
-The player creates a custom character by distributing a fixed number of stat points between four attributes:
-
-- Strength
-- Defense
-- Agility
-- Intelligence
-
-The player then encounters dynamically generated enemies and must decide whether to:
-
-1. Attack
-2. Defend
-3. Heal
-4. Run
-
-Defeating enemies rewards the player with EXP and can improve the character's statistics.
-
-The gameplay continues until the player's HP reaches zero or the player chooses to quit.
-
-Character System
-
-The game uses an object-oriented character hierarchy.
-
-The "Character" class provides common functionality shared by the player and enemies.
-
-Each character has:
-
-- Name
-- Strength
-- Defense
-- Agility
-- Intelligence
-- HP
-
-Derived values are calculated automatically.
-
-Maximum HP
-
-Maximum HP is determined by Defense:
-
-Max HP = 50 + (Defense × 5)
+- Game state
+- Combat systems
+- Program structure
 
 ---
 
-2. Guessing Game
+π Where's It in Pi?
 
-A terminal-based number guessing game written in Python.
+A terminal-based game based around the digits of π (pi).
 
-The game consists of multiple rounds where the player attempts to guess a randomly generated number between 1 and 100.
+The game uses the first 10,000 digits of pi and challenges the player to find where a randomly selected sequence occurs.
 
-Features
+The player is given a sequence of digits and must guess its 1-indexed position in pi.
 
-- Three-round game sessions
-- Random number generation
-- Attempt tracking
-- Progressive feedback based on how close the guess is
-- Total attempt calculation
-- Average attempts per game
-- Score saving using CSV files
+The project also includes different difficulty levels, with difficulty affecting things such as:
 
-The game provides different levels of feedback depending on how far the player's guess is from the correct number, including messages such as:
-
-- Much too low
-- Much too high
-- Low
-- High
-
-This project focuses on building familiarity with game loops, input validation, randomization, file handling, and basic score tracking.
-
----
-
-3. Where's It in Pi?
-
-A terminal-based Python game built around the digits of π (pi).
-
-The game uses the first 10,000 digits of pi and challenges the player to identify where a randomly selected sequence of digits first appears.
-
-Game Concept
-
-The player is shown a sequence of digits taken from pi and must guess the 1-indexed position of its first occurrence within the stored digits.
-
-The difficulty affects factors such as:
-
-- Length of the digit sequence
-- Guess tolerance
+- Sequence length
+- Tolerance
 - Score multiplier
 - Streak requirements
 
-Features
+The program can generate and store the digits of pi locally using a Chudnovsky-style calculation.
 
-- Local storage of pi digits
-- Pi generation using the Chudnovsky algorithm
-- Decimal precision handling
-- Multiple difficulty levels
-- Random digit sequence selection
-- Position guessing mechanics
-- Scoring system
-- Difficulty-based multipliers
-- Streak mechanics
+Main concepts:
 
-This project explores more complex game mechanics while combining mathematical concepts, file handling, randomization, scoring systems, and precision-based calculations.
-
----
-
-Repository Goals
-
-As this repository grows, I plan to:
-
-- Build more games and experiments
-- Improve project structure and code organization
-- Explore different gameplay mechanics
-- Learn better object-oriented design
-- Experiment with procedural systems
-- Improve debugging and testing skills
-- Eventually explore graphical game development
-- Learn C++ and game-development concepts beyond Python
-
-The projects in this repository represent my learning process, including experimentation, mistakes, refactoring, and gradual improvement.
+- Functions
+- File handling
+- Random selection
+- "Decimal"
+- Mathematical computation
+- Game difficulty
+- Scoring and streak systems
+- Working with large amounts of data
 
 ---
 
-Future Direction
+🐍 Python → C++
 
-This repository is intended to grow alongside my programming and game-development skills.
+Python is currently my main programming language, but I also want to learn C++.
 
-The current projects focus primarily on terminal-based games and gameplay logic. In the future, I plan to explore:
+I'm approaching C++ slowly and focusing on understanding the fundamentals rather than rushing through the language.
 
-- Graphical interfaces
-- Game engines
-- More advanced AI systems
-- Procedural generation
-- Physics systems
-- C++
-- Larger and more complex game projects
+The long-term goal is to use C++ for more advanced programming and game-development projects.
 
 ---
 
-Developer
+🧠 What I'm Learning
 
-pieman-63
+Through these projects, I'm gradually learning about:
+
+- Programming fundamentals
+- Problem solving
+- Functions
+- Loops and conditionals
+- File handling
+- Object-oriented programming
+- Data structures
+- Program organization
+- Game mechanics
+- Debugging
+- Version control with Git
+- Writing larger programs
+
+---
+
+📈 My Progress
+
+This repository is also a record of my progress as a programmer.
+
+Some of the code may be simple or rough, especially older projects. That's intentional — these projects represent different stages of my learning.
+
+As I learn more, I plan to revisit older projects, improve their structure, add features, and build more ambitious games.
+
+Current direction
+
+Python fundamentals
+       ↓
+Small terminal projects
+       ↓
+Larger Python games
+       ↓
+Object-oriented programming
+       ↓
+C++ fundamentals
+       ↓
+More advanced game development
+
+---
+
+🛠️ Technologies
+
+Currently using:
+
+- 🐍 Python
+- 🔧 Git & GitHub
+- 💻 Terminal-based development
+
+Learning next:
+
+- ⚙️ C++
+
+---
+
+🚧 Future Projects
+
+This repository will continue to grow as I learn.
+
+Future projects may include:
+
+- More Python games
+- More advanced game mechanics
+- Larger object-oriented projects
+- C++ projects
+- Eventually, more complete games with graphical interfaces
+
+---
+
+🎯 Why This Repository Exists
+
+I'm not trying to make every project perfect.
+
+I'm trying to learn how to make things.
+
+Every project is another opportunity to understand something I didn't understand before.
+
+So this repository is less of a collection of finished games and more of a programming journey.
+
+---
+
+📌 Repository
+
+GitHub: "Pieman-63/game-development" (https://github.com/Pieman-63/game-development)
+
+---
+
+More games coming soon... 🎮
