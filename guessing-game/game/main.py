@@ -1,27 +1,36 @@
 from game import game
+from input_validation import is_in_range, parse_integer
 from leaderboard import board, player_history
 
 
 def menu():
-    print("""What would you like to do?
+    while True:
+        print("""What would you like to do?
 1. Play the game.
 2. Access leaderboard.
 3. Access player history.""")
 
-    choice = int(input("Enter your choice: "))
+        choice = parse_integer(input("Enter your choice: "))
 
-    if choice == 1:
-        game()
-        board()
+        if choice is None:
+            print("Please enter a whole number.")
+            continue
 
-    elif choice == 2:
-        board()
+        if not is_in_range(choice, 1, 3):
+            print("Invalid choice. Enter 1, 2, or 3.")
+            continue
 
-    elif choice == 3:
-        player_history()
+        if choice == 1:
+            game()
+            board()
 
-    else:
-        print("Invalid choice.")
+        elif choice == 2:
+            board()
+
+        elif choice == 3:
+            player_history()
+
+        break
 
 
 menu()
