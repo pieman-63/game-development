@@ -3,6 +3,7 @@ from __future__ import annotations
 from .combat import Combat
 from .enemy import EnemyFactory
 from .player import Player
+from .input_validation import parse_integer
 
 
 class Game:
@@ -60,17 +61,16 @@ class Game:
                 choice = input("> ").strip().lower()
 
                 if choice not in stats:
-                    print("Invalid stat.")
+                    print("Invalid stat. Choose one of the listed stats.")
                     continue
 
                 amount_text = input(
                     f"How many points to add to {choice}? "
                 ).strip()
 
-                try:
-                    amount = int(amount_text)
-                except ValueError:
-                    print("Please enter a number.")
+                amount = parse_integer(amount_text)
+                if amount is None:
+                    print("Please enter a whole number.")
                     continue
 
                 if amount <= 0:
@@ -179,7 +179,7 @@ class Game:
                 return
 
             else:
-                print("Invalid choice.")
+                print("Invalid choice. Enter a number from 1 to 5.")
 
         print("\n======================")
         print("       GAME OVER")

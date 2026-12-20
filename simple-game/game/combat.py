@@ -4,6 +4,7 @@ import random
 
 from .enemy import Enemy, EnemyFactory
 from .player import Player
+from .input_validation import parse_integer
 
 
 class Combat:
@@ -223,11 +224,11 @@ class Combat:
         while True:
             choice = input("> ").strip()
 
-            try:
-                index = int(choice) - 1
-            except ValueError:
-                print("Please enter a valid number.")
+            parsed_choice = parse_integer(choice)
+            if parsed_choice is None:
+                print("Please enter a whole number.")
                 continue
+            index = parsed_choice - 1
 
             if 0 <= index < len(living_enemies):
                 return living_enemies[index]
@@ -267,25 +268,25 @@ class Combat:
             print("3. Heal")
             print("4. Run")
 
-            choice = input("> ").strip()
+            choice = parse_integer(input("> "))
             turn_used = False
 
-            if choice == "1":
+            if choice == 1:
                 target = self.choose_attack_target()
                 self.player_attack(target)
                 self.defend_streak = 0
                 turn_used = True
 
-            elif choice == "2":
+            elif choice == 2:
                 self.player_defend()
                 turn_used = True
 
-            elif choice == "3":
+            elif choice == 3:
                 turn_used = self.player_heal()
                 if turn_used:
                     self.defend_streak = 0
 
-            elif choice == "4":
+            elif choice == 4:
                 if self.attempt_escape():
                     return False
 
@@ -293,7 +294,7 @@ class Combat:
                 turn_used = True
 
             else:
-                print("Invalid choice.")
+                print("Invalid choice. Enter a number from 1 to 4.")
                 continue
 
             if turn_used and self.player.hp > 0:

@@ -38,7 +38,7 @@ def main():
             continue
 
         if mode not in {"1", "2", "3"}:
-            print("Invalid choice.")
+            print("Invalid choice. Enter a number from 1 to 5.")
             continue
 
         difficulty = choose_difficulty()
