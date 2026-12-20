@@ -1,4 +1,5 @@
 from config import PI_DIGITS, DIFFICULTIES
+from input_validation import parse_integer, is_in_range
 
 
 def choose_difficulty():
@@ -26,19 +27,14 @@ def get_guess():
     """Get a valid position guess."""
 
     while True:
-        try:
-            guess = int(
-                input("\nYour position guess: ")
-                .replace(",", "")
-                .strip()
-            )
+        raw_guess = input("\nYour position guess: ")
+        guess = parse_integer(raw_guess, allow_grouped_commas=True)
 
-            if 1 <= guess <= PI_DIGITS:
-                return guess
+        if guess is None:
+            print("Please enter a whole number (commas must group thousands correctly).")
+            continue
 
-            print(
-                f"Enter a number between 1 and {PI_DIGITS:,}."
-            )
+        if is_in_range(guess, 1, PI_DIGITS):
+            return guess
 
-        except ValueError:
-            print("Please enter a whole number.")
+        print(f"Enter a number between 1 and {PI_DIGITS:,}.")
