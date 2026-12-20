@@ -1,178 +1,474 @@
-Game Development
+# Game Development
 
-A personal journey into game development through learning, experimentation, and building actual projects.
+A collection of small, terminal-based games built while learning Python
+and exploring game development. This repository currently contains three
+Python projects:
 
-This repository documents my transition from learning programming concepts to applying them in practical game-development projects. The goal is not only to learn how games are made, but to gradually develop the ability to design, build, test, and improve my own projects.
+-   **Guessing Game** --- a number-guessing game with three rounds and a
+    CSV-based score history.
+-   **Simple Game** --- a turn-based, RPG-style combat game built with
+    classes and character progression.
+-   **Where's It in Pi?** --- a number-position game that challenges
+    players to locate digit sequences in the first 10,000 digits of π.
 
----
+The projects are independent. Each has its own entry point and should be
+run from its own project directory.
 
-Current Focus
+> These projects are part of an ongoing learning process. The
+> instructions below describe the repository's current layout and
+> behaviour; packaging, automated tests and other improvements may be
+> added as the projects develop.
 
-My current focus is on Python, with C++ planned as a future language to learn and explore.
+------------------------------------------------------------------------
 
-At this stage, I consider myself a beginner/intermediate learner stepping into actual projects. This repository therefore contains both experiments and progressively more structured projects as my skills develop.
+## Contents
 
----
+-   [Requirements](#requirements)
+-   [Getting started](#getting-started)
+-   [Projects](#projects)
+    -   [Guessing Game](#1-guessing-game)
+    -   [Simple Game](#2-simple-game)
+    -   [Where's It in Pi?](#3-wheres-it-in-pi)
+-   [Running the games](#running-the-games)
+-   [Data files](#data-files)
+-   [Testing](#testing)
+-   [Project structure](#project-structure)
+-   [Troubleshooting](#troubleshooting)
+-   [Learning goals](#learning-goals)
 
-Projects
+------------------------------------------------------------------------
 
-1. Simple RPG Game
+## Requirements
 
-A terminal-based RPG combat game written in Python.
+-   **Python 3.10 or newer**
+-   Git, if you want to clone the repository
+-   A terminal or command prompt
 
-This project was my first major game-development project and serves as a practical introduction to designing a structured game using object-oriented programming.
+The current projects use Python's standard library; no third-party
+packages are required to run them.
 
-Concepts explored
+Check your Python installation:
 
-- Object-oriented programming
-- Character and enemy systems
-- Combat mechanics
-- Randomized enemy generation
-- Player progression
-- Experience and leveling
-- Stat management
-- Input handling
-- Game-state management
-- Procedural elements
+``` bash
+python --version
+```
 
-Game Concept
+On some systems, including Windows installations where the `python`
+command is not configured, use:
 
-The player creates a custom character by distributing a fixed number of stat points between four attributes:
+``` bash
+py --version
+```
 
-- Strength
-- Defense
-- Agility
-- Intelligence
+## Getting started
 
-The player then encounters dynamically generated enemies and must decide whether to:
+Clone the repository:
 
-1. Attack
-2. Defend
-3. Heal
-4. Run
+``` bash
+git clone https://github.com/pieman-63/game-development.git
+cd game-development
+```
 
-Defeating enemies rewards the player with EXP and can improve the character's statistics.
+You can run each project directly with Python. A virtual environment is
+optional for the current standard-library-only projects, but using one
+keeps each project's environment isolated.
 
-The gameplay continues until the player's HP reaches zero or the player chooses to quit.
+### Create and activate a virtual environment (optional)
 
-Character System
+Run these commands from the project directory you want to work in.
 
-The game uses an object-oriented character hierarchy.
+**Windows --- Git Bash:**
 
-The "Character" class provides common functionality shared by the player and enemies.
+``` bash
+python -m venv .venv
+source .venv/Scripts/activate
+```
 
-Each character has:
+**Windows --- PowerShell:**
 
-- Name
-- Strength
-- Defense
-- Agility
-- Intelligence
-- HP
+``` powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+```
 
-Derived values are calculated automatically.
+**macOS / Linux:**
 
-Maximum HP
+``` bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
 
-Maximum HP is determined by Defense:
+No dependency-installation command is currently needed because the games
+use the Python standard library.
 
-Max HP = 50 + (Defense × 5)
+------------------------------------------------------------------------
 
----
+## Projects
 
-2. Guessing Game
+### 1. Guessing Game
 
-A terminal-based number guessing game written in Python.
+A terminal-based number-guessing game. The player enters a name and
+plays three rounds. In each round, the game chooses a random number from
+1 to 100, inclusive, and the player keeps guessing until the number is
+found.
 
-The game consists of multiple rounds where the player attempts to guess a randomly generated number between 1 and 100.
+**How it works**
 
-Features
+-   Each round selects a new random number between 1 and 100.
+-   The game counts the guesses made in each round.
+-   Feedback tells the player whether a guess is too high or too low. It
+    also gives stronger feedback when the guess is more than 30 away
+    from the answer.
+-   After three rounds, the game displays the total and average number
+    of attempts.
+-   The player's result is appended to `scores.csv`.
+-   The menu provides access to a leaderboard and saved player history.
 
-- Three-round game sessions
-- Random number generation
-- Attempt tracking
-- Progressive feedback based on how close the guess is
-- Total attempt calculation
-- Average attempts per game
-- Score saving using CSV files
+**Main files**
 
-The game provides different levels of feedback depending on how far the player's guess is from the correct number, including messages such as:
+  -----------------------------------------------------------------------
+  File                                Responsibility
+  ----------------------------------- -----------------------------------
+  `game/game.py`                      Runs the game and individual
+                                      guessing rounds.
 
-- Much too low
-- Much too high
-- Low
-- High
+  `game/main.py`                      Displays the menu and routes the
+                                      player's selection.
 
-This project focuses on building familiarity with game loops, input validation, randomization, file handling, and basic score tracking.
+  `game/scores.py`                    Writes and reads score records in
+                                      CSV format.
 
----
+  `game/leaderboard.py`               Displays the leaderboard and player
+                                      history.
+  -----------------------------------------------------------------------
 
-3. Where's It in Pi?
+**Run it**
 
-A terminal-based Python game built around the digits of π (pi).
+``` bash
+cd guessing-game/game
+python main.py
+```
 
-The game uses the first 10,000 digits of pi and challenges the player to identify where a randomly selected sequence of digits first appears.
+The game creates or appends to `scores.csv` in the current working
+directory when a score is saved.
 
-Game Concept
+### 2. Simple Game
 
-The player is shown a sequence of digits taken from pi and must guess the 1-indexed position of its first occurrence within the stored digits.
+A terminal-based, turn-based RPG-style combat game. The player creates a
+character, distributes stat points and encounters enemies that are
+generated in relation to the player's level.
 
-The difficulty affects factors such as:
+**Character attributes**
 
-- Length of the digit sequence
-- Guess tolerance
-- Score multiplier
-- Streak requirements
+-   **Strength** --- contributes to base attack power.
+-   **Defense** --- contributes to maximum HP and reduces incoming
+    damage.
+-   **Agility** --- affects dodging and escape chances.
+-   **Intelligence** --- affects the chance of an enemy ambush.
+-   **Luck** --- affects critical-hit chance and experience bonuses.
 
-Features
+Character creation starts each attribute at a minimum of 1 and gives the
+player a pool of 25 points to distribute.
 
-- Local storage of pi digits
-- Pi generation using the Chudnovsky algorithm
-- Decimal precision handling
-- Multiple difficulty levels
-- Random digit sequence selection
-- Position guessing mechanics
-- Scoring system
-- Difficulty-based multipliers
-- Streak mechanics
+**Gameplay features**
 
-This project explores more complex game mechanics while combining mathematical concepts, file handling, randomization, scoring systems, and precision-based calculations.
+-   Player and enemy characters share a common `Character` base class.
+-   Enemies are selected from several types, each with a distinct stat
+    profile.
+-   Enemy stats and experience rewards scale with the player's level.
+-   Combat includes attacks, critical hits, dodging, defending, healing
+    potions and escape attempts.
+-   Enemies can sometimes call a backup enemy.
+-   Intelligent enemies can sometimes ambush the player.
+-   Winning battles grants experience and can improve a character's
+    stats. Level-ups increase all five attributes and restore HP.
+-   The player can rest between encounters, view stats and check their
+    inventory.
 
----
+**Main files**
 
-Repository Goals
+  -----------------------------------------------------------------------
+  File                                Responsibility
+  ----------------------------------- -----------------------------------
+  `main.py`                           Starts the game.
 
-As this repository grows, I plan to:
+  `game/__init__.py`                  Marks `game` as a Python package.
 
-- Build more games and experiments
-- Improve project structure and code organization
-- Explore different gameplay mechanics
-- Learn better object-oriented design
-- Experiment with procedural systems
-- Improve debugging and testing skills
-- Eventually explore graphical game development
-- Learn C++ and game-development concepts beyond Python
+  `game/character.py`                 Defines the shared character
+                                      attributes and derived values.
 
-The projects in this repository represent my learning process, including experimentation, mistakes, refactoring, and gradual improvement.
+  `game/player.py`                    Defines player progression,
+                                      experience, healing, inventory and
+                                      stat growth.
 
----
+  `game/enemy.py`                     Defines enemies and the enemy
+                                      factory.
 
-Future Direction
+  `game/combat.py`                    Implements combat actions and
+                                      encounter rules.
 
-This repository is intended to grow alongside my programming and game-development skills.
+  `game/game.py`                      Handles character creation, the
+                                      main menu, resting and the game
+                                      loop.
+  -----------------------------------------------------------------------
 
-The current projects focus primarily on terminal-based games and gameplay logic. In the future, I plan to explore:
+**Run it**
 
-- Graphical interfaces
-- Game engines
-- More advanced AI systems
-- Procedural generation
-- Physics systems
-- C++
-- Larger and more complex game projects
+``` bash
+cd simple-game
+python main.py
+```
 
----
+### 3. Where's It in Pi?
 
-Developer
+A terminal-based game built around the digits of π. The game presents a
+sequence of digits and asks the player to estimate the sequence's first
+position in π. Positions are counted from 1.
 
-pieman-63
+The project uses the first 10,000 digits of π. It can generate those
+digits using a Chudnovsky-style calculation and save them locally for
+later runs.
+
+**Game modes**
+
+-   **Classic** --- one challenge, followed by feedback and a score.
+-   **Streak** --- continue through new challenges while meeting the
+    selected difficulty's accuracy threshold.
+-   **Attempts** --- try to identify a sequence's position with up to
+    three guesses, without positional hints between attempts.
+
+**Difficulty levels**
+
+  Level      Sequence length   Score multiplier
+  -------- ----------------- ------------------
+  Easy           1--3 digits               1.0×
+  Medium         4--6 digits               1.5×
+  Hard          7--10 digits               2.5×
+  Insane       11--20 digits               5.0×
+
+Difficulty also changes the accuracy tolerance and the accuracy
+threshold required to maintain a streak. Scores take positional
+accuracy, sequence length, difficulty and (where applicable) streak into
+account.
+
+**Main files**
+
+  -----------------------------------------------------------------------
+  File                                Responsibility
+  ----------------------------------- -----------------------------------
+  `game.py/main.py`                   Starts the game and handles the
+                                      main menu and mode selection.
+
+  `game.py/config.py`                 Stores the digit count, data
+                                      filename and difficulty settings.
+
+  `game.py/pi_manager.py`             Generates π's digits and loads or
+                                      saves the local digit file.
+
+  `game.py/challenge.py`              Selects a digit sequence and
+                                      determines its first position.
+
+  `game.py/input_handler.py`          Handles difficulty selection and
+                                      position guesses.
+
+  `game.py/modes.py`                  Implements Classic, Streak and
+                                      Attempts modes.
+
+  `game.py/scoring.py`                Calculates score, accuracy and
+                                      positional difference.
+
+  `game.py/display.py`                Displays the game header and
+                                      guidelines.
+
+  `game.py/pi_digits.txt`             Local data file for the generated
+                                      digits of π.
+  -----------------------------------------------------------------------
+
+**Run it**
+
+``` bash
+cd wheres-it-in-pi/game.py
+python main.py
+```
+
+On the first run, the game may generate the digit data and save it as
+`pi_digits.txt`. Later runs can load the saved file.
+
+------------------------------------------------------------------------
+
+## Running the games
+
+From the repository root, the commands for each project are:
+
+  -----------------------------------------------------------------------
+  Project                             Commands
+  ----------------------------------- -----------------------------------
+  Guessing Game                       `cd guessing-game/game` then
+                                      `python main.py`
+
+  Simple Game                         `cd simple-game` then
+                                      `python main.py`
+
+  Where's It in Pi?                   `cd wheres-it-in-pi/game.py` then
+                                      `python main.py`
+  -----------------------------------------------------------------------
+
+Run the commands from the specified directory. The current code uses
+imports and data-file paths that assume the relevant project directory
+is the working directory.
+
+To leave a running game, use its menu exit option where available. To
+deactivate an optional virtual environment, run:
+
+``` bash
+deactivate
+```
+
+## Data files
+
+The games create or use local data files:
+
+  -----------------------------------------------------------------------
+  File                    Used by                 Purpose
+  ----------------------- ----------------------- -----------------------
+  `scores.csv`            Guessing Game           Stores player names,
+                                                  total attempts and
+                                                  average attempts.
+                                                  Created when a score is
+                                                  saved.
+
+  `pi_digits.txt`         Where's It in Pi?       Stores the generated
+                                                  digits of π so they can
+                                                  be loaded on later
+                                                  runs.
+  -----------------------------------------------------------------------
+
+These files are runtime data, not Python dependencies. Keep them in the
+working directory used to run the relevant game.
+
+## Testing
+
+**Automated tests have not yet been added to the repository.** There is
+therefore no project test suite or verified `pytest` command at this
+stage.
+
+For now, you can perform a basic manual check by launching each game
+using the commands above and checking its main flow:
+
+-   **Guessing Game:** play all three rounds, then open the leaderboard
+    and player history. Check that a score is written to `scores.csv`.
+-   **Simple Game:** create a character, inspect its stats, enter
+    combat, try the available combat actions, and check that the main
+    menu and exit option work.
+-   **Where's It in Pi?:** open the guidelines, try each game mode and
+    difficulty, and check that the game can generate and reload
+    `pi_digits.txt`.
+
+When an automated test suite is introduced, its setup and exact commands
+should be documented here. A likely future choice is `pytest`, but it is
+not a current project requirement.
+
+## Project structure
+
+The current repository is organised as three separate projects:
+
+``` text
+game-development/
+│
+├── guessing-game/
+│   └── game/
+│       ├── game.py
+│       ├── leaderboard.py
+│       ├── main.py
+│       └── scores.py
+│
+├── simple-game/
+│   ├── game/
+│   │   ├── __init__.py
+│   │   ├── character.py
+│   │   ├── combat.py
+│   │   ├── enemy.py
+│   │   ├── game.py
+│   │   └── player.py
+│   └── main.py
+│
+├── wheres-it-in-pi/
+│   └── game.py/
+│       ├── challenge.py
+│       ├── config.py
+│       ├── display.py
+│       ├── input_handler.py
+│       ├── main.py
+│       ├── modes.py
+│       ├── pi_digits.txt
+│       ├── pi_manager.py
+│       └── scoring.py
+│
+├── .gitignore
+├── LICENSE
+└── README.md
+```
+
+The `game.py` entry shown under `wheres-it-in-pi` is currently a
+**directory** containing the game's Python modules, despite its `.py`
+name.
+
+## Troubleshooting
+
+**`python` is not recognised**
+
+Check that Python is installed and available on your PATH. On Windows,
+try `py --version` and run the game with `py main.py` instead.
+
+**A module cannot be imported**
+
+Make sure you changed into the correct project directory before running
+the command. The current projects use project-local imports.
+
+**A data file cannot be found**
+
+Run the game from the directory specified in its run instructions. The
+score and π data files use relative paths based on the current working
+directory.
+
+**The π game takes time to start**
+
+If `pi_digits.txt` does not contain valid saved data, the game generates
+the digits again. The initial generation can take longer than a normal
+launch.
+
+------------------------------------------------------------------------
+
+## Learning goals
+
+These projects provide practice with:
+
+-   Python fundamentals, functions, loops and conditionals
+-   Classes, objects, inheritance and object-oriented design
+-   Random number generation and game mechanics
+-   Input and output in terminal applications
+-   Reading and writing CSV and text files
+-   Mathematical calculations and the `decimal` module
+-   Organising code across multiple modules
+-   Git and GitHub version control
+
+## Future improvements
+
+Planned areas for continued development include:
+
+-   Automated tests for game rules and calculations
+-   More consistent input validation
+-   Clearer separation between game logic and terminal presentation
+-   Standardised Python packaging and imports
+-   Expanded project-specific documentation
+
+These are improvement goals, not features claimed to be complete.
+
+------------------------------------------------------------------------
+
+## Repository
+
+<https://github.com/pieman-63/game-development>
+
+This repository documents an ongoing journey of learning Python and game
+development: **Build → Learn → Improve → Build again.**
