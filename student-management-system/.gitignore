@@ -1,0 +1,12 @@
+# Student data may contain private information
+storage.csv
+storage.tmp
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local secrets/configuration
+.env
